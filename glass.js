@@ -45,7 +45,7 @@ void main() { gl_Position = vec4(vec2((gl_VertexID << 1) & 2, gl_VertexID & 2) *
 const FRAGMENT = `#version 300 es
 precision highp float;
 uniform vec2 size, imageSize, shade;
-uniform float dpr, melt, tintOpacity;
+uniform float dpr, melt, tintOpacity, shadow;
 uniform vec3 tint;
 uniform vec4 box[${MAX}];
 uniform float radius[${MAX}];
@@ -79,7 +79,7 @@ void main() {
     vec2 p = vec2(gl_FragCoord.x / dpr, size.y - gl_FragCoord.y / dpr);
     float d = field(p);
     vec3 c = picture(p, 0.) * mix(shade.x, shade.y, smoothstep(0., .55, p.y / size.y));
-    c *= 1. - .38 * exp(-max(field(p - vec2(0., 10.)), 0.) / 16.); // 카드 아래 그림자
+    c *= 1. - shadow * exp(-max(field(p - vec2(0., 10.)), 0.) / 16.); // 카드 아래 그림자
     if (d < 1.) {
         vec2 n = normalize(vec2(field(p + vec2(1., 0.)) - field(p - vec2(1., 0.)),
                                 field(p + vec2(0., 1.)) - field(p - vec2(0., 1.))) + 1e-5);
@@ -106,6 +106,7 @@ export function createGlass(canvas, {
     tint = '#0b0f19', // 유리에 섞는 색 #rrggbb
     tintOpacity = 0.7, // 클수록 글자가 잘 읽히고 덜 비친다
     shade = [0.62, 0.86], // 배경 밝기: 맨 위, 가운데부터 아래
+    shadow = 0.38, // 카드 아래 그림자. 0이면 없다
     duration = DURATION,
     melt = 90, // 녹는 정도(px). 카드 틈이 이 값의 절반보다 좁아지면 붙는다
 }) {
@@ -129,6 +130,7 @@ export function createGlass(canvas, {
     gl.uniform3fv(at('tint'), tint.match(/\w\w/g).map(h => parseInt(h, 16) / 255))
     gl.uniform1f(at('tintOpacity'), tintOpacity)
     gl.uniform2fv(at('shade'), shade)
+    gl.uniform1f(at('shadow'), shadow)
 
     let ready = false, now = null, raf = 0, W = 0, H = 0, dpr = 0
     const image = new Image()

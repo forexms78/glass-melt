@@ -24,9 +24,15 @@ curl -fsSLO https://raw.githubusercontent.com/forexms78/glass-melt/main/glass.js
 curl -fsSLO https://raw.githubusercontent.com/forexms78/glass-melt/main/bg.webp   # 쓸 배경 그림이 없을 때만
 ```
 
-배경은 프로젝트에 맞는 그림을 쓰고, 없으면 `bg.webp`를 복사하거나 `bg.py`의 색을 바꿔 새로 만든다. 배경은 페이지와 같은 출처에 둔다.
+배경은 프로젝트에 이미 있는 그림을 먼저 쓴다. 단색 배경뿐인 화면이면 그림을 넣는 것부터 디자인이 바뀌는 일이니, 어떤 그림을 넣었는지 사용자에게 꼭 알린다. 쓸 그림이 없으면 `bg.webp`를 쓰거나, 같은 주소의 `bg.py`를 받아 맨 위 색을 바꿔 새로 만든다(`pip install numpy pillow`, 모양은 늘 모래 언덕과 해다). 배경은 페이지와 같은 출처에 둔다.
 
 ### 2. HTML
+
+이미 있는 화면에 붙일 때는 아래 셋만 바꾸고 나머지 디자인은 그대로 둔다.
+
+- 배경이 놓일 구역에 `glass`를 붙이고 `canvas`를 첫 자식으로 넣는다. 제목처럼 카드가 아닌 글도 모두 `.layout` 안에 둔다. 밖에 있으면 캔버스에 덮인다.
+- 누를 카드가 링크(`<a href>`)면 `<button>`으로 바꾼다. 다른 페이지로 가던 링크라면 그 링크를 펼친 카드 안으로 옮긴다. `.menu a`처럼 링크에 걸려 있던 CSS는 `button`으로 옮기고, 아래 배치 예시에서 `button`, `[data-glass-close]`, `.panel` 줄은 꼭 함께 복사한다.
+- 카드에 있던 바탕색과 그림자는 지운다. 유리 위에 그대로 남는다.
 
 ```html
 <section class="glass">
@@ -111,10 +117,11 @@ React 같은 곳에서는 요소가 화면에 붙은 뒤에 한 번만 부른다
 | `tint` | `'#0b0f19'` | 유리에 섞는 색. `#rrggbb` 여섯 자리만 된다 |
 | `tintOpacity` | `0.7` | 클수록 글자가 잘 읽히고 덜 비친다 |
 | `shade` | `[0.62, 0.86]` | 배경 밝기. 맨 위, 가운데부터 아래. 밝은 화면은 `[1, 1]` |
+| `shadow` | `0.38` | 카드 아래 그림자. 0이면 없다. 밝은 화면은 `0.12`쯤 |
 | `duration` | `780` | 녹는 시간(ms) |
 | `melt` | `90` | 녹는 정도(px). 카드 틈이 이 값의 절반보다 좁아지면 붙는다 |
 
-밝은 화면은 `tint: '#ffffff', shade: [1, 1]`에 어두운 글자로 시작한다.
+밝은 화면은 `tint: '#ffffff', tintOpacity: 0.6, shade: [1, 1], shadow: 0.12`에 어두운 글자로 시작한다.
 
 `glassCards`는 `{ refresh }`를 돌려준다. 글이 바뀌어 카드 크기가 달라졌을 때만 부른다. 창 크기와 글꼴은 알아서 맞춘다.
 

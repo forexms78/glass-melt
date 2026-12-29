@@ -17,7 +17,14 @@ description: 웹 화면에 유리 카드, 리퀴드 글래스, 또는 카드가 
 
 ### 1. 파일 복사
 
-이 폴더의 `glass.js`를 프로젝트의 스크립트 자리에 복사한다. 배경은 프로젝트에 맞는 그림을 쓰고, 없으면 `bg.webp`를 복사하거나 `bg.py`의 색을 바꿔 새로 만든다. 배경은 페이지와 같은 출처에 둔다.
+이 폴더의 `glass.js`를 프로젝트의 스크립트 자리에 복사한다. 설치하지 않고 주소만 받아 이 글을 읽고 있다면 아래로 받는다. 내용을 보고 다시 쓰지 말고 파일을 그대로 받는다.
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/forexms78/glass-melt/main/glass.js
+curl -fsSLO https://raw.githubusercontent.com/forexms78/glass-melt/main/bg.webp   # 쓸 배경 그림이 없을 때만
+```
+
+배경은 프로젝트에 맞는 그림을 쓰고, 없으면 `bg.webp`를 복사하거나 `bg.py`의 색을 바꿔 새로 만든다. 배경은 페이지와 같은 출처에 둔다.
 
 ### 2. HTML
 

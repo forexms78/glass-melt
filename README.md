@@ -1,12 +1,30 @@
 # glass-melt
 
-> **English**: glass-melt is a small, dependency-free WebGL2 effect. Glass cards melt into one panel when you click them and split apart again when you close it. Text stays as normal HTML, and cards fall back to opaque boxes when WebGL2 is unavailable. It also works as a Claude Code skill.
+> **English**: glass-melt is a small, dependency-free WebGL2 effect. Glass cards melt into one panel when you click them and split apart again when you close it. Text stays as normal HTML, and cards fall back to opaque boxes when WebGL2 is unavailable. Give Claude Code this repository's URL, or clone it into `~/.claude/skills`, and ask for glass cards.
 
 카드를 누르면 유리가 물방울처럼 녹아 한 장으로 붙고, 닫으면 다시 여러 장으로 갈라지는 웹 효과입니다. 자바스크립트 파일 하나(`glass.js`)와 배경 그림 한 장이면 됩니다.
 
 ![카드 네 장이 녹아 한 장으로 펼쳐졌다가 다시 갈라지는 모습](docs/demo.webp)
 
 직접 눌러 보기: **https://forexms78.github.io/glass-melt/**
+
+## 바로 쓰기
+
+코드를 읽거나 예제를 따라 만들 필요가 없습니다. 쓰던 프로젝트에서 Claude Code에 이 주소를 주고, 원하는 것을 말하면 됩니다.
+
+```text
+https://github.com/forexms78/glass-melt 를 참고해서 첫 화면 카드를 유리로 만들고, 누르면 녹아서 펼쳐지게 해 줘
+```
+
+Claude가 이 레포의 [SKILL.md](SKILL.md)를 읽고 필요한 파일을 받아, 지금 화면에 맞게 붙이고 글자가 읽히는지까지 확인합니다.
+
+자주 쓸 거라면 한 번만 설치해 두세요. 그다음부터는 주소 없이 "유리 카드로 만들어 줘"라고만 해도 되고, `/glass-melt`로 직접 불러도 됩니다.
+
+```bash
+git clone https://github.com/forexms78/glass-melt.git ~/.claude/skills/glass-melt
+```
+
+새 판은 `git -C ~/.claude/skills/glass-melt pull`로 받습니다.
 
 ## 왜 만들었나
 
@@ -59,69 +77,9 @@ flowchart LR
 
 글자가 읽히는지도 쟀습니다. 글자를 투명하게 만든 화면을 찍어, 글자가 놓이는 자리마다 가장 불리한 점과 견주었습니다. 데모의 처음 화면과 펼친 화면 넷을 1440×900과 390×844에서 모두 재니 가장 낮은 곳이 9.2 대 1이었습니다. 웹 접근성 지침(WCAG AA)이 본문에 요구하는 값은 4.5 대 1입니다. 배경 그림이 달라지면 이 값도 달라지니 붙인 뒤에 다시 재야 합니다.
 
-## 내 프로젝트에 붙이기
+## 바꿀 수 있는 것
 
-`glass.js`와 배경 그림(`bg.webp`이나 가진 그림)을 복사하고, 아래를 같은 폴더에 `index.html`로 저장하면 그대로 돕니다.
-
-```html
-<!doctype html>
-<html lang="ko">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>유리 카드</title>
-<style>
-body { margin: 0; font: 16px/1.6 sans-serif; }
-button { font: inherit; color: inherit; border: 0; text-align: left; cursor: pointer; }
-
-/* 유리에 꼭 필요한 규칙 */
-.glass { position: relative; background: #141a2a; color: #f3f5fa; }
-.glass > canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
-.glass-card { border-radius: 26px; background: #1e2740; transition: opacity .22s; }
-.glass-card[hidden] { display: none; }
-.glass-on > canvas { visibility: visible; }
-.glass-on .glass-card { background: none; }
-.glass-off { opacity: 0; pointer-events: none; }
-@media (prefers-reduced-motion: reduce) { .glass-card { transition: none; } }
-
-/* 배치: 펼친 카드를 누르는 카드 위에 겹친다 */
-.glass { min-height: 100svh; display: grid; }
-.stage { position: relative; margin: 24px; display: flex; align-items: flex-end; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; width: 100%; }
-.glass-card { padding: 22px; }
-.panel { position: absolute; inset: auto 0 0; max-height: 78svh; overflow: auto; }
-[data-glass-close] { background: none; }
-</style>
-
-<section class="glass">
-  <canvas aria-hidden="true"></canvas>
-  <div class="stage">
-    <div class="cards">
-      <button class="glass-card" aria-controls="one" aria-expanded="false">첫째 카드</button>
-      <button class="glass-card" aria-controls="two" aria-expanded="false">둘째 카드</button>
-    </div>
-    <article class="glass-card panel" id="one" aria-label="첫째 카드" hidden>
-      <button data-glass-close>닫기</button>
-      <p>첫째 카드를 펼친 내용</p>
-    </article>
-    <article class="glass-card panel" id="two" aria-label="둘째 카드" hidden>
-      <button data-glass-close>닫기</button>
-      <p>둘째 카드를 펼친 내용</p>
-    </article>
-  </div>
-</section>
-
-<script type="module">
-import { glassCards } from './glass.js'
-glassCards(document.querySelector('.glass'), { background: 'bg.webp' })
-</script>
-</html>
-```
-
-파일을 더블클릭해서 열면(`file://`) 브라우저가 모듈과 그림을 막습니다. 그 폴더에서 `python3 -m http.server`를 켜고 `http://localhost:8000`으로 엽니다.
-
-누르는 카드의 `aria-controls`에 펼친 카드의 `id`를 적으면 둘이 이어집니다. 둘 중 어느 쪽도 아닌 `.glass-card`는 자리를 지킵니다. 초점 이동과 Esc로 닫기는 `glass.js`가 맡습니다.
-
-바꿀 수 있는 것은 여섯 가지입니다.
+"더 어둡게", "천천히 녹게"처럼 말로 해도 되고, 아래 이름으로 콕 집어 말해도 됩니다. 손으로 직접 붙이고 싶다면 HTML과 CSS, 부르는 법이 [SKILL.md](SKILL.md)에 차례대로 있습니다.
 
 | 옵션 | 기본값 | 뜻 |
 |---|---|---|
@@ -134,21 +92,7 @@ glassCards(document.querySelector('.glass'), { background: 'bg.webp' })
 
 밝은 화면이라면 `tint: '#ffffff', shade: [1, 1]`에 어두운 글자로 시작하면 됩니다.
 
-카드 펼치기 말고 탭 전환 같은 다른 움직임에 쓰려면 `createGlass(canvas, 옵션)`를 직접 부릅니다. 돌려받은 `to(rects)`에 다음 모양을 넘기면 지금 모양에서 녹아 옮겨 갑니다. 자리는 `rectOf(요소, canvas)`로 잽니다. 이때는 창 크기가 바뀔 때마다 자리를 다시 재서 `to(rects, { jump: true })`로 맞춰 주어야 합니다.
-
 데모는 지어낸 전시를 소개하는 예시 화면이고, 배경의 모래 언덕은 `bg.py`가 계산으로 만든 그림입니다. 맨 위에 모아 둔 색을 바꾸면 다른 분위기의 배경이 나옵니다.
-
-## Claude Code 스킬로 쓰기
-
-이 레포는 그대로 [Claude Code 스킬](https://code.claude.com/docs/en/skills)이기도 합니다. 받아서 스킬 폴더에 이어 두면 됩니다.
-
-```bash
-git clone https://github.com/forexms78/glass-melt.git
-mkdir -p ~/.claude/skills
-ln -s "$(pwd)/glass-melt" ~/.claude/skills/glass-melt
-```
-
-그다음 아무 프로젝트에서나 "첫 화면 카드를 유리로 만들고, 누르면 녹아서 펼쳐지게 해 줘"라고 하면 됩니다. Claude가 `SKILL.md`를 읽고 파일 복사, HTML과 CSS, 글자 대비 확인까지 순서대로 진행합니다. `/glass-melt`로 직접 불러도 됩니다.
 
 ## 안 되는 것
 
@@ -169,6 +113,7 @@ ln -s "$(pwd)/glass-melt" ~/.claude/skills/glass-melt
 
 | 버전 | 날짜 | 내용 |
 |---|---|---|
+| v0.1.1 | 2026-12-29 | 주소만 알려 주면 바로 쓸 수 있게 설명을 고침. 긴 예제를 빼고 스킬 설명서에 파일 받는 법을 더함 |
 | v0.1.0 | 2026-12-29 | 첫 공개. 녹아 붙는 유리 카드, 데모, Claude Code 스킬 |
 
 ## 라이선스

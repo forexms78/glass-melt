@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>glass-melt 예시 화면</title>
+<meta name="description" content="카드를 누르면 유리가 녹아 한 장으로 붙고, 닫으면 다시 갈라지는 효과의 예시 화면">
+<meta name="theme-color" content="#1c1018">
+<link rel="icon" href="data:,">
+<style>
+/* ── 유리에 꼭 필요한 규칙: 다른 프로젝트에 그대로 복사한다 ── */
+.glass { position: relative; }
+.glass > canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.glass-card { border-radius: 26px; background: #43293a; transition: opacity .22s; }
+.glass-card[hidden] { display: none; }
+.glass-on > canvas { visibility: visible; }
+.glass-on .glass-card { background: none; }
+.glass-off { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .glass-card { transition: none; } }
+
+/* ── 예시 화면의 배치와 글자 ── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #2a1a26; color: #fff6ea; font: 16px/1.65 Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; border: 0; text-align: left; cursor: pointer; }
+:focus-visible { outline: 2px solid #ffd9a0; outline-offset: 3px; }
+.glass { min-height: max(100svh, 640px); display: grid; }
+.layout { position: relative; padding: 40px clamp(20px, 4.5vw, 72px) 48px; display: grid; grid-template-rows: auto 1fr; gap: 32px; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+h1 { font-size: clamp(32px, 4.4vw, 60px); line-height: 1.18; letter-spacing: -.035em; }
+.top p { margin-top: 12px; max-width: 26em; }
+.note { flex: none; font-size: 13px; }
+.note a { text-underline-offset: 3px; color: inherit; }
+.stage { position: relative; display: flex; align-items: flex-end; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; width: 100%; }
+.cards button { min-height: 132px; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
+.cards strong { font-size: 20px; letter-spacing: -.02em; }
+.cards span { font-size: 14.5px; line-height: 1.5; }
+/* 펼친 카드는 누르는 카드 위에 겹쳐 둔다. 흐름 안에 두면 펼칠 때 전체 높이가 바뀐다 */
+.panel { position: absolute; inset: auto 0 0; max-height: 100%; overflow: auto; padding: 32px 36px 36px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 18px 40px; scrollbar-width: thin; scrollbar-color: #ffffff4d transparent; }
+.panel h2 { font-size: 32px; line-height: 1.25; letter-spacing: -.03em; }
+.panel [data-glass-close] { justify-self: end; align-self: start; grid-area: 1 / 2; padding: 6px 8px; background: none; font-weight: 600; }
+.panel div { grid-column: 2; max-width: 36em; }
+.panel p + p { margin-top: 10px; }
+@media (max-width: 860px) {
+    .glass { min-height: 100svh; }
+    .layout { padding: 24px 16px 20px; }
+    .top { flex-direction: column-reverse; gap: 14px; }
+    .cards { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .cards button { min-height: 104px; padding: 16px; }
+    .cards strong { font-size: 17px; }
+    .cards span { font-size: 13.5px; }
+    .panel { max-height: 78svh; padding: 22px 20px 24px; grid-template-columns: 1fr auto; gap: 14px; }
+    .panel h2 { font-size: 24px; }
+    .panel div { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<main class="glass" id="demo">
+    <canvas aria-hidden="true"></canvas>
+    <div class="layout">
+        <header class="top">
+            <div>
+                <h1>모래가 우는 언덕</h1>
+                <p>바람이 모래를 옮길 때 나는 소리를 모은 전시</p>
+            </div>
+            <p class="note">예시 화면 · 지어낸 전시입니다. <a href="https://github.com/forexms78/glass-melt">glass-melt 코드</a></p>
+        </header>
+        <div class="stage">
+            <div class="cards">
+                <button class="glass-card" aria-controls="about" aria-expanded="false"><strong>전시 소개</strong><span>언덕은 왜 소리를 낼까</span></button>
+                <button class="glass-card" aria-controls="rooms" aria-expanded="false"><strong>세 개의 방</strong><span>낮, 해 질 녘, 밤</span></button>
+                <button class="glass-card" aria-controls="listen" aria-expanded="false"><strong>듣는 법</strong><span>바닥에 앉아 천천히</span></button>
+                <button class="glass-card" aria-controls="visit" aria-expanded="false"><strong>오기 전에</strong><span>편한 신발이면 충분해요</span></button>
+            </div>
+            <article class="glass-card panel" id="about" aria-labelledby="about-title" hidden>
+                <h2 id="about-title">전시 소개</h2><button data-glass-close>닫기</button>
+                <div><p>마른 모래가 비탈을 타고 한꺼번에 미끄러지면 언덕 전체가 낮게 웅웅거립니다. 멀리서 들으면 북소리 같고, 가까이서 들으면 발바닥이 먼저 압니다.</p><p>이 전시는 그 소리를 방 안으로 옮겨 놓았습니다.</p></div>
+            </article>
+            <article class="glass-card panel" id="rooms" aria-labelledby="rooms-title" hidden>
+                <h2 id="rooms-title">세 개의 방</h2><button data-glass-close>닫기</button>
+                <div><p>낮의 방에서는 모래알이 튀는 가벼운 소리가 납니다. 해 질 녘의 방은 바람이 방향을 바꾸는 순간을 들려줍니다.</p><p>밤의 방은 가장 조용합니다. 식은 언덕이 가라앉는 소리만 남아 있습니다.</p></div>
+            </article>
+            <article class="glass-card panel" id="listen" aria-labelledby="listen-title" hidden>
+                <h2 id="listen-title">듣는 법</h2><button data-glass-close>닫기</button>
+                <div><p>소리는 대부분 바닥에서 올라옵니다. 서서 지나가기보다 앉거나 누워 보세요.</p><p>처음에는 아무것도 들리지 않는 것 같다가, 숨이 느려질 즈음 언덕이 울리기 시작합니다.</p></div>
+            </article>
+            <article class="glass-card panel" id="visit" aria-labelledby="visit-title" hidden>
+                <h2 id="visit-title">오기 전에</h2><button data-glass-close>닫기</button>
+                <div><p>바닥에 진짜 모래가 깔려 있어 벗기 쉬운 신발이 좋습니다. 방이 어두우니 눈이 익을 때까지 입구에서 잠시 기다려 주세요.</p><p>사진은 찍어도 되지만 소리는 직접 듣고 가시길 바랍니다.</p></div>
+            </article>
+        </div>
+    </div>
+</main>
+<script type="module">
+import { glassCards } from './glass.js'
+glassCards(document.querySelector('#demo'), { background: 'bg.webp', tint: '#1c1018', tintOpacity: 0.5 })
+</script>
+</body>
+</html>

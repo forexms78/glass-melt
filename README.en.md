@@ -13,18 +13,31 @@
 In your project, say this to Claude Code. You don't need to read the code.
 
 ```text
-Use https://github.com/forexms78/glass-melt to turn my cards into glass that melts open when clicked.
+Use https://github.com/forexms78/glass-melt
+to turn my cards into glass that melts open when clicked.
 ```
 
 Claude reads [SKILL.md](SKILL.md), downloads what it needs, fits the effect to your page and checks that the text is still readable.
 
 If you'll use it often, install it once. After that, "make these glass cards" is enough, without the address. In Claude Code you can also call it with `/glass-melt`.
 
-| Agent | Install |
-|---|---|
-| Claude Code | `git clone https://github.com/forexms78/glass-melt.git ~/.claude/skills/glass-melt` |
-| Codex | `git clone https://github.com/forexms78/glass-melt.git ~/.agents/skills/glass-melt` |
-| Others | `npx skills add forexms78/glass-melt`, then pick yours on screen (Node 22.20 or later) |
+Claude Code
+
+```bash
+git clone https://github.com/forexms78/glass-melt.git ~/.claude/skills/glass-melt
+```
+
+Codex
+
+```bash
+git clone https://github.com/forexms78/glass-melt.git ~/.agents/skills/glass-melt
+```
+
+Other agents. Pick yours on screen (Node 22.20 or later).
+
+```bash
+npx skills add forexms78/glass-melt
+```
 
 If you installed with git clone, run `git pull` in that folder to update. For agents other than Claude Code, we have only checked that the files install.
 
@@ -34,15 +47,15 @@ To wire it up by hand, follow [SKILL.md](SKILL.md) for the HTML, the CSS and the
 
 Ask for changes in plain words, or name the option.
 
-| Say this | Option | Default |
-|---|---|---|
-| "Use this picture as the background" | `background`: image address, same origin as the page | required |
-| "Make the text easier to read" | `tintOpacity`: higher shows less of the background | `0.7` |
-| "Tint the glass blue" | `tint`: color mixed into the glass, as six-digit `#rrggbb` | `'#0b0f19'` |
-| "Brighten the background" | `shade`: background brightness at the top, then from the middle down | `[0.62, 0.86]` |
-| "Drop the shadow" | `shadow`: 0 turns it off | `0.38` |
-| "Melt more slowly" | `duration`: melt time in ms | `780` |
-| "Make it stickier" | `melt`: strength in px. Cards join when the gap is under half of this | `90` |
+| Say this | Option |
+|---|---|
+| "Use this picture as the background" | `background` (required). Image address, same origin as the page |
+| "Make the text easier to read" | `tintOpacity` (default `0.7`). Higher shows less of the background |
+| "Tint the glass blue" | `tint` (default `'#0b0f19'`). Color mixed into the glass, as six-digit `#rrggbb` |
+| "Brighten the background" | `shade` (default `[0.62, 0.86]`). Background brightness at the top, then from the middle down |
+| "Drop the shadow" | `shadow` (default `0.38`). 0 turns it off |
+| "Melt more slowly" | `duration` (default `780`). Melt time in ms |
+| "Make it stickier" | `melt` (default `90`). Strength in px. Cards join when the gap is under half of this |
 
 For a light page, start with `tint: '#ffffff', tintOpacity: 0.6, shade: [1, 1], shadow: 0.12` and dark text.
 

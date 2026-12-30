@@ -13,18 +13,31 @@
 쓰던 프로젝트에서 Claude Code에 이렇게 말하면 됩니다. 코드를 읽을 필요는 없습니다.
 
 ```text
-https://github.com/forexms78/glass-melt 를 참고해서 카드를 유리로 만들고, 누르면 녹아서 펼쳐지게 해 줘
+https://github.com/forexms78/glass-melt 를 참고해서
+카드를 유리로 만들고, 누르면 녹아서 펼쳐지게 해 줘
 ```
 
 Claude가 [SKILL.md](SKILL.md)를 읽고 필요한 파일을 받아 붙인 뒤, 글자가 읽히는지까지 확인합니다.
 
 자주 쓸 거라면 한 번만 설치해 두세요. 그다음부터는 주소 없이 "유리 카드로 만들어 줘"라고만 해도 됩니다. Claude Code에서는 `/glass-melt`로 직접 불러도 됩니다.
 
-| 쓰는 에이전트 | 설치 |
-|---|---|
-| Claude Code | `git clone https://github.com/forexms78/glass-melt.git ~/.claude/skills/glass-melt` |
-| Codex | `git clone https://github.com/forexms78/glass-melt.git ~/.agents/skills/glass-melt` |
-| 그 밖의 에이전트 | `npx skills add forexms78/glass-melt` 뒤에 화면에서 고릅니다(Node 22.20 이상) |
+Claude Code
+
+```bash
+git clone https://github.com/forexms78/glass-melt.git ~/.claude/skills/glass-melt
+```
+
+Codex
+
+```bash
+git clone https://github.com/forexms78/glass-melt.git ~/.agents/skills/glass-melt
+```
+
+그 밖의 에이전트. 화면에서 쓰는 것을 고릅니다(Node 22.20 이상).
+
+```bash
+npx skills add forexms78/glass-melt
+```
 
 git clone으로 설치했다면 그 폴더에서 `git pull`로 새 판을 받습니다. Claude Code가 아닌 에이전트에서는 파일이 깔리는 것까지만 확인했습니다.
 
@@ -34,15 +47,15 @@ git clone으로 설치했다면 그 폴더에서 `git pull`로 새 판을 받습
 
 붙인 뒤에는 말로 고칩니다. 값의 이름을 콕 집어 말해도 됩니다.
 
-| 이렇게 말하면 | 바뀌는 값 | 기본값 |
-|---|---|---|
-| "배경을 이 그림으로 바꿔 줘" | `background` 배경 그림 주소. 페이지와 같은 출처여야 합니다 | 꼭 준다 |
-| "글자가 더 잘 읽히게" | `tintOpacity` 클수록 덜 비칩니다 | `0.7` |
-| "유리를 푸른빛으로" | `tint` 유리에 섞는 색(`#rrggbb` 여섯 자리) | `'#0b0f19'` |
-| "배경을 덜 어둡게" | `shade` 배경 밝기. 맨 위, 가운데부터 아래 | `[0.62, 0.86]` |
-| "그림자는 빼 줘" | `shadow` 0이면 없습니다 | `0.38` |
-| "더 천천히 녹게" | `duration` 녹는 시간(ms) | `780` |
-| "더 끈적하게 붙게" | `melt` 녹는 정도(px). 카드 틈이 이 값의 절반보다 좁아지면 붙습니다 | `90` |
+| 이렇게 말하면 | 바뀌는 값 |
+|---|---|
+| "배경을 이 그림으로 바꿔 줘" | `background`(꼭 넘깁니다). 배경 그림 주소. 페이지와 같은 출처여야 합니다 |
+| "글자가 더 잘 읽히게" | `tintOpacity`(기본 `0.7`). 클수록 덜 비칩니다 |
+| "유리를 푸른빛으로" | `tint`(기본 `'#0b0f19'`). 유리에 섞는 색(`#rrggbb` 여섯 자리) |
+| "배경을 덜 어둡게" | `shade`(기본 `[0.62, 0.86]`). 배경 밝기. 맨 위, 가운데부터 아래 |
+| "그림자는 빼 줘" | `shadow`(기본 `0.38`). 0이면 없습니다 |
+| "더 천천히 녹게" | `duration`(기본 `780`). 녹는 시간(ms) |
+| "더 끈적하게 붙게" | `melt`(기본 `90`). 녹는 정도(px). 카드 틈이 이 값의 절반보다 좁아지면 붙습니다 |
 
 밝은 화면이라면 `tint: '#ffffff', tintOpacity: 0.6, shade: [1, 1], shadow: 0.12`에 어두운 글자로 시작하면 됩니다.
 
@@ -101,6 +114,7 @@ flowchart LR
 
 | 버전 | 날짜 | 내용 |
 |---|---|---|
+| v0.2.3 | 2026-12-30 | 설치 명령을 하나씩 복사할 수 있게 나누고, 좁은 화면에서 찌그러지던 표를 두 칸으로 줄임 |
 | v0.2.2 | 2026-12-30 | README를 결과, 쓰는 법, 원리 순서로 다시 씀. 영어판을 더하고 긴 원리 설명은 `docs/how-it-works.md`로 옮김 |
 | v0.2.1 | 2026-12-29 | 예문이 상자 밖으로 넘치던 것을 줄임 |
 | v0.2.0 | 2026-12-29 | 카드 그림자 세기 옵션(`shadow`). 이미 있는 화면에 붙이는 법을 스킬 설명서에 더하고, 취소선으로 깨지던 줄을 고침 |
